@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRO.PERFORMANCE | Consultoria de Alta Performance</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#0a0a0a',
+                            carbon: '#121212',
+                            gray: '#1c1c1c',
+                            volt: '#ccff00', /* A cor da "Alta Performance" */
+                            white: '#f3f3f3'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        heading: ['Oswald', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'noise': "url('https://grainy-gradients.vercel.app/noise.svg')", // Textura sutil
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    },
+                    animation: {
+                        'marquee': 'marquee 25s linear infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Utilities */
+        body {
+            background-color: #0a0a0a;
+            color: #f3f3f3;
+        }
+        
+        /* Textura de Noise no fundo para dar aspecto "Premium Matte" */
+        .bg-noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        .text-stroke {
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+            color: transparent;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Scrollbar Customizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ccff00;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-brand-volt selection:text-brand-black">
+
+    <div class="bg-noise"></div>
+
+    <nav class="fixed w-full z-40 top-0 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-24">
+                <a href="#" class="flex items-center gap-1 group">
+                    <div class="w-3 h-8 bg-brand-volt transform -skew-x-12 group-hover:skew-x-0 transition-transform"></div>
+                    <span class="font-heading font-bold text-2xl tracking-tight text-white">PRO.<span class="text-brand-volt">PERFORMANCE</span></span>
+                </a>
+
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#metodo" class="text-sm font-medium text-gray-400 hover:text-white uppercase tracking-widest transition-colors">O Método</a>
+                    <a href="#resultados" class="text-sm font-medium text-gray-400 hover:text-white uppercase tracking-widest transition-colors">Resultados</a>
+                    <a href="#planos" class="text-sm font-medium text-gray-400 hover:text-white uppercase tracking-widest transition-colors">Planos</a>
+                    <a href="#contato" class="px-6 py-3 border border-white/20 rounded-none hover:bg-brand-volt hover:text-brand-black hover:border-brand-volt transition-all duration-300 text-xs font-bold uppercase tracking-widest">
+                        Aplicar Agora
+                    </a>
+                </div>
+
+                <button onclick="toggleMenu()" class="md:hidden text-white focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div id="mobile-menu" class="hidden fixed inset-0 bg-brand-black z-50 flex flex-col items-center justify-center gap-8 transition-all">
+            <button onclick="toggleMenu()" class="absolute top-8 right-8 text-gray-400 hover:text-white">
+                <i class="fas fa-times text-3xl"></i>
+            </button>
+            <a href="#metodo" onclick="toggleMenu()" class="text-3xl font-heading font-bold text-white hover:text-brand-volt">O Método</a>
+            <a href="#resultados" onclick="toggleMenu()" class="text-3xl font-heading font-bold text-white hover:text-brand-volt">Resultados</a>
+            <a href="#planos" onclick="toggleMenu()" class="text-3xl font-heading font-bold text-white hover:text-brand-volt">Planos</a>
+            <a href="#contato" onclick="toggleMenu()" class="text-brand-volt text-xl font-bold uppercase tracking-widest border-b-2 border-brand-volt pb-1">Começar</a>
+        </div>
+    </nav>
+
+    <section class="relative h-screen min-h-[800px] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1920&auto=format&fit=crop" class="w-full h-full object-cover opacity-40 grayscale mix-blend-luminosity" alt="Background">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-brand-black/60 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-brand-black via-transparent to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 container mx-auto px-6 pt-20">
+            <div class="max-w-4xl">
+                <div class="flex items-center gap-3 mb-6" data-aos="fade-right">
+                    <span class="h-[1px] w-12 bg-brand-volt"></span>
+                    <span class="text-brand-volt font-bold tracking-[0.3em] text-xs uppercase">Consultoria Premium</span>
+                </div>
+
+                <h1 class="text-6xl md:text-8xl font-heading font-bold text-white leading-[0.9] mb-8 uppercase" data-aos="fade-up" data-aos-delay="100">
+                    Não treine. <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-volt to-white">Construa</span> <br>
+                    Performance.
+                </h1>
+                
+                <p class="text-lg md:text-xl text-gray-400 max-w-xl leading-relaxed mb-10 border-l-2 border-white/10 pl-6" data-aos="fade-up" data-aos-delay="200">
+                    Um protocolo de treinamento biomecânico, nutricional e mental desenhado para líderes e indivíduos que exigem a melhor versão de si mesmos.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-6" data-aos="fade-up" data-aos-delay="300">
+                    <a href="#contato" class="group relative px-8 py-4 bg-brand-volt text-brand-black font-bold uppercase tracking-wider overflow-hidden">
+                        <span class="relative z-10 flex items-center gap-2">Iniciar Protocolo <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i></span>
+                        <div class="absolute inset-0 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300 ease-out"></div>
+                    </a>
+                    <a href="https://wa.me/" class="px-8 py-4 border border-white/20 text-white hover:bg-white/5 font-bold uppercase tracking-wider transition-all flex items-center gap-3">
+                        <i class="fab fa-whatsapp"></i> Falar com Personal
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-0 right-0 hidden lg:flex bg-brand-gray border-t border-l border-white/10 p-10 gap-12">
+            <div>
+                <p class="text-3xl font-heading font-bold text-white">500+</p>
+                <p class="text-xs text-gray-500 uppercase tracking-wider">Alunos Ativos</p>
+            </div>
+            <div>
+                <p class="text-3xl font-heading font-bold text-white">12</p>
+                <p class="text-xs text-gray-500 uppercase tracking-wider">Anos de Exp.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="bg-brand-volt py-4 overflow-hidden border-y border-black relative z-20 rotate-1 origin-left scale-105">
+        <div class="animate-marquee whitespace-nowrap flex gap-12 items-center">
+            <span class="text-brand-black font-heading font-bold text-2xl uppercase tracking-widest">★ Força & Condicionamento</span>
+            <span class="text-brand-black font-heading font-bold text-2xl uppercase tracking-widest">★ Biomecânica Aplicada</span>
+            <span class="text-brand-black font-heading font-bold text-2xl uppercase tracking-widest">★ Nutrição Estratégica</span>
+            <span class="text-brand-black font-heading font-bold text-2xl uppercase tracking-widest">★ Mindset</span>
+            <span class="text-brand-black font-heading font-bold text-2xl uppercase tracking-widest">★ Força & Condicionamento</span>
+            <span class="text-brand-black font-heading font-bold text-2xl uppercase tracking-widest">★ Biomecânica Aplicada</span>
+            <span class="text-brand-black font-heading font-bold text-2xl uppercase tracking-widest">★ Nutrição Estratégica</span>
+            <span class="text-brand-black font-heading font-bold text-2xl uppercase tracking-widest">★ Mindset</span>
+        </div>
+    </div>
+
+    <section id="metodo" class="py-32 bg-brand-black relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-20 flex flex-col md:flex-row justify-between items-end gap-6">
+                <div>
+                    <span class="text-brand-volt font-bold tracking-widest uppercase text-sm">A Estratégia</span>
+                    <h2 class="text-4xl md:text-5xl font-heading font-bold text-white mt-2 uppercase">O Ecossistema <br> de Resultado</h2>
+                </div>
+                <p class="text-gray-400 max-w-md text-sm leading-relaxed pb-2 text-right md:text-left">
+                    Resultados estéticos são consequência de um corpo funcional. Minha metodologia integra três pilares essenciais em um aplicativo exclusivo.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="md:col-span-2 glass-panel p-8 md:p-12 rounded-none border border-white/10 relative overflow-hidden group hover:border-brand-volt/50 transition-colors" data-aos="fade-up">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-brand-volt/10 rounded-full blur-[80px] -mr-16 -mt-16 transition-all group-hover:bg-brand-volt/20"></div>
+                    <i class="fas fa-mobile-alt text-4xl text-brand-volt mb-6"></i>
+                    <h3 class="text-2xl font-heading font-bold text-white mb-4">App Exclusivo PRO</h3>
+                    <p class="text-gray-400 leading-relaxed max-w-lg">
+                        Esqueça PDFs e planilhas. Receba seus treinos com vídeos demonstrativos em 4K, marque suas cargas, cronometre seus descansos e veja gráficos da sua evolução na palma da mão.
+                    </p>
+                </div>
+
+                <div class="md:row-span-2 glass-panel p-8 rounded-none border border-white/10 relative overflow-hidden group hover:border-brand-volt/50 transition-colors flex flex-col justify-end" data-aos="fade-up" data-aos-delay="100">
+                     <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=800&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:scale-110 transition-transform duration-700 grayscale">
+                     <div class="relative z-10">
+                        <h3 class="text-2xl font-heading font-bold text-white mb-2">Avaliação Biomecânica</h3>
+                        <p class="text-gray-300 text-sm">Análise de postura e movimento via vídeo para prevenir lesões e maximizar a hipertrofia.</p>
+                     </div>
+                </div>
+
+                <div class="glass-panel p-8 rounded-none border border-white/10 group hover:border-brand-volt/50 transition-colors" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-utensils text-3xl text-brand-volt mb-4"></i>
+                    <h3 class="text-xl font-heading font-bold text-white mb-2">Nutrição Flexível</h3>
+                    <p class="text-gray-400 text-sm">Planejamento macro-nutricional que se adapta à sua rotina social e profissional.</p>
+                </div>
+
+                <div class="glass-panel p-8 rounded-none border border-white/10 group hover:border-brand-volt/50 transition-colors" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-brain text-3xl text-brand-volt mb-4"></i>
+                    <h3 class="text-xl font-heading font-bold text-white mb-2">Mindset & Suporte</h3>
+                    <p class="text-gray-400 text-sm">Acesso direto ao treinador via WhatsApp para ajustes de rota imediatos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="resultados" class="py-20 bg-brand-carbon border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-heading font-bold text-white uppercase">Transformações Reais</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="group relative cursor-pointer" data-aos="zoom-in">
+                    <div class="aspect-[4/5] overflow-hidden bg-gray-800 relative">
+                        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent opacity-100"></div>
+                        <div class="absolute bottom-6 left-6">
+                            <p class="text-brand-volt font-bold text-sm mb-1">+5kg Massa Magra</p>
+                            <p class="text-white font-heading text-xl font-bold">CASO: RICARDO M.</p>
+                            <p class="text-gray-400 text-xs mt-2">Executivo, 42 anos.</p>
+                        </div>
+                    </div>
+                </div>
+                 <div class="group relative cursor-pointer" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="aspect-[4/5] overflow-hidden bg-gray-800 relative">
+                        <img src="https://images.unsplash.com/photo-1548690312-e3b507d8c110?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent opacity-100"></div>
+                        <div class="absolute bottom-6 left-6">
+                            <p class="text-brand-volt font-bold text-sm mb-1">-12kg Gordura</p>
+                            <p class="text-white font-heading text-xl font-bold">CASO: JULIANA S.</p>
+                            <p class="text-gray-400 text-xs mt-2">Advogada, 35 anos.</p>
+                        </div>
+                    </div>
+                </div>
+                 <div class="group relative cursor-pointer" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="aspect-[4/5] overflow-hidden bg-gray-800 relative">
+                        <img src="https://images.unsplash.com/photo-1534367507873-d2d7e24c797f?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent opacity-100"></div>
+                        <div class="absolute bottom-6 left-6">
+                            <p class="text-brand-volt font-bold text-sm mb-1">Preparação TAF</p>
+                            <p class="text-white font-heading text-xl font-bold">CASO: ANDRÉ L.</p>
+                            <p class="text-gray-400 text-xs mt-2">Concursado, 29 anos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 max-w-3xl mx-auto px-6">
+        <h2 class="text-3xl font-heading font-bold text-white mb-10 text-center">DÚVIDAS FREQUENTES</h2>
+        
+        <div class="space-y-4">
+            <details class="group glass-panel p-6 cursor-pointer border-l-4 border-transparent hover:border-brand-volt transition-all">
+                <summary class="flex justify-between items-center font-bold text-white list-none">
+                    Eu preciso treinar em uma academia grande?
+                    <span class="transition group-open:rotate-180 text-brand-volt"><i class="fas fa-chevron-down"></i></span>
+                </summary>
+                <div class="text-gray-400 mt-4 text-sm leading-relaxed">
+                    Não. Adapto o treino para a sua realidade: seja na SmartFit, na academia do prédio, com halteres em casa ou calistenia no parque. O foco é a metodologia.
+                </div>
+            </details>
+
+            <details class="group glass-panel p-6 cursor-pointer border-l-4 border-transparent hover:border-brand-volt transition-all">
+                <summary class="flex justify-between items-center font-bold text-white list-none">
+                    Como funciona o suporte?
+                    <span class="transition group-open:rotate-180 text-brand-volt"><i class="fas fa-chevron-down"></i></span>
+                </summary>
+                <div class="text-gray-400 mt-4 text-sm leading-relaxed">
+                    Você terá meu WhatsApp pessoal. Dúvidas sobre execução? Mande vídeo. Dúvida sobre o que comer no restaurante? Mande foto do cardápio. O suporte é diário.
+                </div>
+            </details>
+
+            <details class="group glass-panel p-6 cursor-pointer border-l-4 border-transparent hover:border-brand-volt transition-all">
+                <summary class="flex justify-between items-center font-bold text-white list-none">
+                    Existe fidelidade nos planos?
+                    <span class="transition group-open:rotate-180 text-brand-volt"><i class="fas fa-chevron-down"></i></span>
+                </summary>
+                <div class="text-gray-400 mt-4 text-sm leading-relaxed">
+                    Trabalho com planos Trimestrais e Semestrais, pois fisiologicamente precisamos de tempo para consolidar resultados reais. Resultados rápidos demais não são sustentáveis.
+                </div>
+            </details>
+        </div>
+    </section>
+
+    <section id="contato" class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-brand-volt transform -skew-y-3 scale-110 origin-bottom-right"></div>
+        <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-4xl md:text-6xl font-heading font-bold text-brand-black mb-6 uppercase">Sua evolução <br> não pode esperar.</h2>
+            <p class="text-brand-black/80 text-xl font-medium mb-10 max-w-2xl mx-auto">
+                Vagas limitadas para garantir a qualidade do acompanhamento individual. Aplique agora para entrar no time.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="https://wa.me/" class="bg-brand-black text-white px-10 py-5 font-bold uppercase tracking-wider hover:scale-105 transition-transform shadow-2xl flex items-center justify-center gap-3">
+                    <i class="fab fa-whatsapp text-brand-volt text-xl"></i> Iniciar Consultoria
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand-black pt-20 pb-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div>
+                <span class="font-heading font-bold text-2xl tracking-tight text-white">PRO.<span class="text-brand-volt">PERFORMANCE</span></span>
+                <p class="text-gray-500 text-xs mt-2 uppercase tracking-widest">São Paulo • Brasil</p>
+            </div>
+            
+            <div class="flex gap-6">
+                <a href="#" class="w-10 h-10 border border-white/20 flex items-center justify-center text-white hover:bg-brand-volt hover:text-brand-black hover:border-brand-volt transition-all">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="w-10 h-10 border border-white/20 flex items-center justify-center text-white hover:bg-brand-volt hover:text-brand-black hover:border-brand-volt transition-all">
+                    <i class="fab fa-spotify"></i>
+                </a>
+            </div>
+        </div>
+        <div class="text-center mt-16 text-gray-600 text-xs">
+            <p>&copy; 2024 Rafael Monteiro Dev. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Navbar Scrolled State
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if(window.scrollY > 50) {
+                nav.classList.add('bg-brand-black/90', 'backdrop-blur-md', 'border-b', 'border-white/5', 'py-2');
+                nav.classList.remove('py-6');
+            } else {
+                nav.classList.remove('bg-brand-black/90', 'backdrop-blur-md', 'border-b', 'border-white/5', 'py-2');
+                nav.classList.add('py-6');
+            }
+        });
+
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+        }
+    </script>
+</body>
+</html>
